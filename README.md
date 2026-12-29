@@ -1,8 +1,13 @@
-# Fieldloom Docs
+# <img src="assets/readme/icon.svg" width="36" alt="Fieldloom Docs icon"> Fieldloom Docs
 
-Generate Word documents from CSV rows, JSON records or a PDF with labeled fields. Preview each record and catch missing values before exporting.
+Fill Word templates from CSV, JSON or labeled PDF text. Preview the values before writing a document for each complete record.
 
-![Workshop pass merge showing one completed record and one missing seat](preview.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero.svg">
+  <img src="assets/readme/hero.gif" width="100%" alt="The Visitor field fills a guest marker on a workshop pass.">
+</picture>
+
+A booking can call a field **Visitor** while the Word pass uses `[[guest]]`. A short mapping connects them. If a required value is missing, the report identifies the field and skips that record.
 
 ## Try the workshop demo
 
@@ -14,6 +19,16 @@ python fieldloom.py demo demo
 ~~~
 
 Open **demo/batch/index.html**. Rowan gets a workshop pass. Remy's row is skipped because it lacks a seat. Open **demo/single/letter-0001.docx** to see a second pass built from the fictional booking PDF.
+
+![Workshop pass merge showing one completed record and one missing seat](preview.png)
+
+## Choose an input
+
+| Source | One pass per | Example |
+| --- | --- | --- |
+| CSV | Data row | Guest list |
+| JSON | Flat object | Registration export |
+| PDF | File with labeled text | Individual booking |
 
 ## Design a template
 
@@ -49,4 +64,11 @@ All markers are required. Missing values skip a record. Conflicting PDF labels s
 
 Use trusted documents. Scans need OCR first. The parser does not reconstruct columns, wrapped labels, text boxes or embedded objects. Check formatting and pagination in Word. Pick an unused output folder for each run.
 
+<details>
+<summary>Check the examples locally</summary>
+
 Install pytest and run **python -m pytest -q** for tests covering split markers, tables, footers, validation and previews.
+
+</details>
+
+[Static banner](assets/readme/hero.svg)
